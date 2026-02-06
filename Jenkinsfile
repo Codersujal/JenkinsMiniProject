@@ -12,17 +12,20 @@ pipeline {
 
         stage('Setup Python Environment') {
             steps {
-                sh '''
-                python3 -m venv venv
-                venv/bin/pip install --upgrade pip
-                venv/bin/pip install -r requirements.txt
+                bat '''
+                python -m venv venv
+                venv\\Scripts\\pip install --upgrade pip
+                venv\\Scripts\\pip install -r requirements.txt
                 '''
             }
         }
 
         stage('Run Unit Tests') {
             steps {
-                sh 'PYTHONPATH=. venv/bin/pytest -v'
+                bat '''
+                set PYTHONPATH=.
+                venv\\Scripts\\pytest -v
+                '''
             }
         }
 
@@ -30,10 +33,10 @@ pipeline {
 
     post {
         success {
-            echo 'Build Successful!'
+            echo 'Build Successful! '
         }
         failure {
-            echo 'Build Failed!'
+            echo 'Build Failed! '
         }
     }
 }
